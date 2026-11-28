@@ -94,6 +94,8 @@ h4, h5, h6 { font-size: 1em; }
 .markdown th { color: var(--accent); }
 .markdown li { margin: .25rem 0; }
 
+.post-note { margin-top: 3rem; padding-top: 1rem; border-top: 1px dotted var(--border); color: var(--muted); font-size: 13px; }
+
 /* code */
 code { font: inherit; padding: .1em .35em; border-radius: 3px; background: rgba(128,128,128,.15); }
 pre, .highlight { background: var(--code-bg); color: var(--code-fg); border-radius: 4px; }
