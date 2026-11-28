@@ -27,8 +27,8 @@ jobs:
       - name: Setup Ruby (Self-hosted runner)
         run: |
           # Check if Ruby is already installed in the runner tool cache
-          if [ ! -f "/opt/hostedtoolcache/Ruby/3.1.4/x64.complete" ]; then
-            echo "Installing Ruby 3.1.4 using ruby-build..."
+          if [ ! -f "/opt/hostedtoolcache/Ruby/3.3.6/x64.complete" ]; then
+            echo "Installing Ruby 3.3.6 using ruby-build..."
             
             # Install dependencies for ruby-build
             sudo apt-get update
@@ -43,17 +43,17 @@ jobs:
             fi
             
             # Install Ruby 3.1.4
-            sudo mkdir -p /opt/hostedtoolcache/Ruby/3.1.4
-            sudo ruby-build 3.1.4 /opt/hostedtoolcache/Ruby/3.1.4/x64
-            sudo touch /opt/hostedtoolcache/Ruby/3.1.4/x64.complete
+            sudo mkdir -p /opt/hostedtoolcache/Ruby/3.3.6
+            sudo ruby-build 3.3.6 /opt/hostedtoolcache/Ruby/3.3.6/x64
+            sudo touch /opt/hostedtoolcache/Ruby/3.3.6/x64.complete
           fi
           
           # Add Ruby to PATH
-          echo "/opt/hostedtoolcache/Ruby/3.1.4/x64/bin" >> $GITHUB_PATH
+          echo "/opt/hostedtoolcache/Ruby/3.3.6/x64/bin" >> $GITHUB_PATH
           
       - name: Install Bundler and Dependencies
         run: |
-          export PATH="/opt/hostedtoolcache/Ruby/3.1.4/x64/bin:$PATH"
+          export PATH="/opt/hostedtoolcache/Ruby/3.3.6/x64/bin:$PATH"
           gem install bundler
           bundle install --jobs 4 --retry 3
           
@@ -63,7 +63,7 @@ jobs:
         
       - name: Build with Jekyll
         run: |
-          export PATH="/opt/hostedtoolcache/Ruby/3.1.4/x64/bin:$PATH"
+          export PATH="/opt/hostedtoolcache/Ruby/3.3.6/x64/bin:$PATH"
           bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
