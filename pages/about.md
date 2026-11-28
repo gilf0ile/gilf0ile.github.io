@@ -2,30 +2,22 @@
 layout: page
 title: About
 permalink: /about/
-weight: 3
 ---
 
-# **About Me**
+Hey, I'm Sai Akshith Naeeni, also known as **gilf0ile**. I'm a cybersecurity researcher who has always been curious about what happens beneath the surface of software. I got hooked on reverse engineering and binary exploitation because every crash, every overflow and every stubborn challenge teaches something about how systems really work.
 
-Hey!
+Today I work across application and product security, software supply chain security, reverse engineering, and binary exploitation. My recent work centres on CVE reachability analysis and software composition analysis (SCA): working out which vulnerabilities in a dependency tree actually matter, and building security tooling in Python to automate it.
 
-I’m a cybersecurity engineer passionate about reverse engineering, binary exploitation, and building security-focused tools. I enjoy solving complex technical problems and exploring how software breaks — and how to secure it.
+**Focus areas**
+- Application and product security
+- Software supply chain security, SCA and CVE reachability analysis
+- Reverse engineering and binary exploitation
+- Security tool development (mostly Python)
 
-If you want to know more about me, find me on:
-- Email - saiakshith0x72[at]gmail[dot]com
-- [Twitter](https://X.com/gilf0ile)
+I document my research and learning on this blog. I'm always open to talking about security research, CTFs and collaboration.
+
+**Find me on**
 - [GitHub](https://github.com/gilf0ile)
-- [Linked In](https://linkedin.com/in/sai-akshith-naeeni)
-
-<!--- Commented
-
-<div class="row">
-{% include about/skills.html title="Programming Skills" source=site.data.programming-skills %}
-{% include about/skills.html title="Other Skills" source=site.data.other-skills %}
-</div>
-
-<div class="row">
-{% include about/timeline.html %}
-</div>
-
---->
+- [X / Twitter](https://x.com/gilf0ile)
+- [LinkedIn](https://linkedin.com/in/sai-akshith-naeeni)
+- Email: saiakshith0x72[at]gmail[dot]com
