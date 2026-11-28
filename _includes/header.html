@@ -1,0 +1,53 @@
+<header id="header">
+  <a href="{{ '/' | relative_url }}"><img id="logo" alt="" src="{{ site.author.image | relative_url }}"></a>
+  <div id="title">
+    <a href="{{ '/' | relative_url }}"><h1>{{ site.title }}</h1></a>
+  </div>
+  <nav id="nav">
+    <ul>
+      <li><a href="{{ '/' | relative_url }}">Home</a></li>
+      <li><a href="{{ '/blog/' | relative_url }}">Articles</a></li>
+      <li><a href="{{ '/blog/tags' | relative_url }}">Tags</a></li>
+      <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+    </ul>
+  </nav>
+  <button id="theme-toggle" type="button"></button>
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('theme-toggle');
+      var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+      var order = ['system', 'light', 'dark'];
+      var svg = function (body) {
+        return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+      };
+      var icons = {
+        system: svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+        light: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+        dark: svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')
+      };
+      var names = { system: 'System theme', light: 'Light theme', dark: 'Dark theme' };
+      function getPref() {
+        var p = null;
+        try { p = localStorage.getItem('theme'); } catch (e) {}
+        return order.indexOf(p) > -1 ? p : 'system';
+      }
+      function apply(pref) {
+        var dark = pref === 'dark' || (pref === 'system' && mq && mq.matches);
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        btn.innerHTML = icons[pref];
+        btn.title = names[pref] + ' (click to change)';
+        btn.setAttribute('aria-label', names[pref] + ', click to change');
+      }
+      btn.addEventListener('click', function () {
+        var next = order[(order.indexOf(getPref()) + 1) % order.length];
+        try {
+          if (next === 'system') localStorage.removeItem('theme');
+          else localStorage.setItem('theme', next);
+        } catch (e) {}
+        apply(next);
+      });
+      if (mq && mq.addEventListener) mq.addEventListener('change', function () { apply(getPref()); });
+      apply(getPref());
+    })();
+  </script>
+</header>

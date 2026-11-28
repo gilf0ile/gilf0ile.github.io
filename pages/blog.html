@@ -1,9 +1,10 @@
 ---
 layout: default
-title: Blog
-weight: 2
+title: Articles
 permalink: /blog/
 ---
 
-{% include blog/search.html %}
-{% include blog/index.html %}
+<section id="writing">
+  <span class="h1">Articles</span>
+  {% include post-list.html posts=site.posts %}
+</section>

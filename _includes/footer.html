@@ -1,20 +1,8 @@
-<footer class="mt-auto py-3 text-center">
-
-  <small class="text-muted mb-2">
-    <i class="fas fa-code"></i> with <i class="fas fa-heart"></i>
-  <!--  by <strong>{{ site.author.name }}</strong> -->
-  </small>
-
- 
-
-  {% include social.html %}
-<!-- 
-  {%- assign theme_name = "portfolYOU" -%}
-  {%- assign theme_repo = "https://github.com/YoussefRaafatNasry/portfolYOU" -%}
-  <small id="attribution">
-    theme <a href="{{ theme_repo }}">{{ theme_name }}</a>
-  </small>
-
--->
-
+<footer id="footer">
+  <div class="social">
+    {% if site.author.github %}<a href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}
+    {% if site.author.twitter %}<a href="https://x.com/{{ site.author.twitter }}">X</a>{% endif %}
+    {% if site.author.linkedin %}<a href="https://linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>{% endif %}
+  </div>
+  <div class="copyright">Copyright &copy; {{ 'now' | date: '%Y' }} {{ site.title }}</div>
 </footer>

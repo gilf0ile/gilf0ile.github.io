@@ -1,7 +1,18 @@
 ---
-layout: page
+layout: default
 title: Tags
 permalink: /blog/tags
 ---
 
-{% include blog/tags.html %}
+{%- assign all_tags = "" | split: "" -%}
+{%- for post in site.posts -%}{%- for t in post.tags -%}{%- assign all_tags = all_tags | push: t -%}{%- endfor -%}{%- endfor -%}
+{%- assign all_tags = all_tags | uniq | sort -%}
+
+<section id="tags">
+  <span class="h1">Tags</span>
+  {% for tag in all_tags %}
+  <h2 id="{{ tag | slugify }}">#{{ tag }}</h2>
+  {% assign tagged = site.posts | where_exp: "p", "p.tags contains tag" %}
+  {% include post-list.html posts=tagged %}
+  {% endfor %}
+</section>
