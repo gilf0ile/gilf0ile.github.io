@@ -88,7 +88,7 @@ FileUtils.mkdir_p dirname                     # line 73
 
 Arbitrary file write or overwrite, with the privileges of the process running mechanize, to a path outside the intended save location: the configured directory for `DirectorySaver`, or the current working directory for `FileSaver`. The contents are fully attacker-controlled (the HTTP response body). This is not code execution by itself, but writing to a cron file, a shell startup file, or an application config that the host later trusts commonly escalates it.
 
-**Honest scoping:** the majority use of mechanize, scripting a known site and reading pages into memory, is unaffected. This requires the consumer to have registered an auto-saving parser, plus either an attacker-influenced redirect target (Vector A) or the non-default `decode_filename: true` (Vector B). That is why the agreed CVSS is 5.3 (`AC:H`). The severity was revised down from my initial 6.5 (`AC:L`) proposal for the same reason, and that revision was correct.
+**Honest scoping:** the majority use of mechanize, scripting a known site and reading pages into memory, is unaffected. This requires the consumer to have registered an auto-saving parser, plus either an attacker-influenced redirect target (Vector A) or the non-default `decode_filename: true` (Vector B). That is why the CVSS score is 5.3 (`AC:H`, high attack complexity).
 
 ## Proof of concept
 
@@ -155,7 +155,7 @@ I verified the patch independently: both vectors are contained, and the relative
 ## Timeline
 
 - **2026-10-25:** reported privately via GitHub Security Advisories
-- **2026-10-25 to 2026-10-26:** the maintainer acknowledged the report and reproduced both vectors independently, and the severity was revised to 5.3 (`AC:H`), an honest downgrade from my original 6.5 proposal
+- **2026-10-25 to 2026-10-26:** the maintainer acknowledged the report and reproduced both vectors independently
 - **2026-10-26:** fix merged ([PR #678](https://github.com/sparklemotion/mechanize/pull/678)) and verified against the patch
 - **2026-10-26:** GHSA-hxgc-9476-fc65 published and 2.14.2 released on RubyGems
 - **CVE:** requested by the maintainer via GitHub's CNA, not yet assigned
